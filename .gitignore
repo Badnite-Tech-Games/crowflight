@@ -1,0 +1,8 @@
+bin/
+obj/
+dist/
+tools/
+graphify-out/
+.env
+build/
+release/

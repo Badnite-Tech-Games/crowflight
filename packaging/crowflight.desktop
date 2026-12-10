@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Crowflight
+Comment=Network throughput tests with iperf3
+Comment[tr]=iperf3 ile ağ hız testi
+Exec=/opt/crowflight/crowflight
+Icon=crowflight
+Categories=Network;Utility;
+Terminal=false

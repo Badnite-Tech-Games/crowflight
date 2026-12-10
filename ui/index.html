@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crowflight</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav aria-label="Crowflight">
+    <div class="brandline"><img class="mark" id="mark" src="logo.svg" alt=""><span id="markName">Crowflight</span></div>
+    <button type="button" data-view="test" data-t-label="test" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a8.5 8.5 0 1 1 16 0M12 15l4-5"/><circle cx="12" cy="15.5" r="1.5"/></svg><span data-t="test"></span></button>
+    <button type="button" data-view="tools" data-t-label="tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5L4 16.7 7.3 20l5.2-5.2a4 4 0 0 0 5-5.3L15 12l-3-3z"/></svg><span data-t="tools"></span></button>
+    <button type="button" data-view="devices" data-t-label="devices"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><span data-t="devices"></span></button>
+    <button type="button" data-view="history" data-t-label="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M7 15l3-4 3 2 5-6"/></svg><span data-t="history"></span></button>
+    <button type="button" data-view="guide" data-t-label="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zm0 0v13"/></svg><span data-t="guide"></span></button>
+    <button type="button" data-view="settings" data-t-label="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9m5 0h2M4 16h2m5 0h9"/><circle cx="15.5" cy="8" r="2.5"/><circle cx="8.5" cy="16" r="2.5"/></svg><span data-t="settings"></span></button>
+    <button type="button" class="maker" id="site" title="badnite.tech"><span class="raven" aria-hidden="true"></span><span>badnite.tech</span></button>
+  </nav>
+
+  <main>
+    <!-- ───────── Test ───────── -->
+    <section id="view-test" class="test">
+      <h1 class="sr" data-t="test"></h1>
+      <form id="form" class="console">
+        <div class="seg wide" role="radiogroup" data-t-label="mode">
+          <label><input type="radio" name="mode" value="client" checked><span data-t="client"></span></label>
+          <label><input type="radio" name="mode" value="server"><span data-t="server"></span></label>
+        </div>
+
+        <div class="scrolling">
+          <div class="client group">
+            <label class="field"><span data-t="host"></span>
+              <input name="host" class="host" data-t-placeholder="hostHint" autocomplete="off" spellcheck="false">
+            </label>
+            <div class="saved">
+              <span id="targets"></span>
+              <button type="button" class="link" id="addTarget" data-t="saveTarget"></button>
+              <span id="naming" hidden>
+                <input id="targetName" data-t-label="targetName" data-t-placeholder="targetName" maxlength="40">
+                <button type="button" id="confirmTarget" data-t="save"></button>
+              </span>
+            </div>
+          </div>
+
+          <div class="client group">
+            <h2 data-t="kind"></h2>
+            <div class="presets" id="presets"></div>
+          </div>
+
+          <div class="client group">
+            <div class="row">
+              <div class="seg" role="radiogroup" data-t-label="protocol">
+                <label><input type="radio" name="protocol" value="TCP" checked><span>TCP</span></label>
+                <label><input type="radio" name="protocol" value="UDP"><span>UDP</span></label>
+              </div>
+              <div class="seg grow" role="radiogroup" data-t-label="direction">
+                <label><input type="radio" name="direction" value="up" checked><span data-t="upload"></span></label>
+                <label><input type="radio" name="direction" value="down"><span data-t="download"></span></label>
+                <label><input type="radio" name="direction" value="both"><span data-t="both"></span></label>
+              </div>
+            </div>
+            <div class="grid3">
+              <label class="field"><span data-t="duration"></span><input name="duration" type="number" value="10" min="1" max="3600"></label>
+              <label class="field"><span data-t="streams"></span><input name="parallel" type="number" value="1" min="1" max="128"></label>
+              <label class="field"><span>Port</span><input name="port" type="number" value="5201" min="1" max="65535"></label>
+            </div>
+          </div>
+
+          <details class="client group">
+            <summary data-t="advanced"></summary>
+            <div class="grid3">
+              <label class="field"><span data-t="limit"></span><input name="bandwidth" type="number" value="0" min="0"></label>
+              <label class="field"><span data-t="warmup"></span><input name="omit" type="number" value="0" min="0" max="60"></label>
+              <label class="field"><span data-t="window"></span><input name="window" type="number" value="0" min="0" max="65536"></label>
+            </div>
+            <p class="hint" data-t="advancedHint"></p>
+            <label class="field"><span data-t="dscp"></span>
+              <select name="dscp"><option value="" data-t="none"></option><option value="ef">EF (voice)</option><option value="af41">AF41 (video)</option><option value="af31">AF31</option><option value="af21">AF21</option><option value="af11">AF11</option><option value="cs1">CS1 (background)</option></select>
+            </label>
+            <p class="hint" data-t="dscpHint"></p>
+            <label class="field"><span data-t="repeat"></span>
+              <select id="repeat"><option value="0" data-t="repeatOff"></option><option value="1">1 min</option><option value="5">5 min</option><option value="15">15 min</option><option value="60">60 min</option></select>
+            </label>
+            <div class="cli"><code id="cli"></code><button type="button" id="copy" data-t="copy"></button></div>
+          </details>
+
+          <div id="serverHelp" class="group" hidden>
+            <p data-t="serverHelp"></p>
+            <div id="addresses"></div>
+            <p class="hint" id="firewall" data-t="firewall"></p>
+          </div>
+          <label class="field server-port" hidden><span>Port</span><input id="serverPort" type="number" value="5201" min="1" max="65535"></label>
+          <label class="field server-port" hidden><span data-t="ports"></span><input id="serverPorts" type="number" value="1" min="1" max="8"></label>
+        </div>
+
+        <button id="run" type="submit" class="primary"></button>
+        <p class="hint center" id="keys" data-t="keys"></p>
+      </form>
+
+      <div class="stage" tabindex="0">
+        <ol class="phases" id="phases">
+          <li data-phase="connect" data-t="pConnect"></li>
+          <li data-phase="measure" data-t="pMeasure"></li>
+          <li data-phase="done" data-t="pDone"></li>
+        </ol>
+
+        <div class="instrument">
+          <svg id="gauge" viewBox="0 0 440 300" role="img">
+            <defs><linearGradient id="sweep" gradientUnits="userSpaceOnUse" x1="60" y1="260" x2="380" y2="80"><stop offset="0" class="g1"/><stop offset="1" class="g2"/></linearGradient></defs>
+            <g id="dots"></g>
+            <path class="track" d="M81.4 264A160 160 0 1 1 358.6 264" pathLength="1000"/>
+            <path class="fill" id="arc" d="M81.4 264A160 160 0 1 1 358.6 264" pathLength="1000"/>
+            <g id="ticks"></g>
+            <g id="goal"></g>
+            <line id="peakMark"/>
+            <g id="bird"><circle cx="380" cy="184" r="17"/><image href="logo.svg" x="366" y="170" width="28" height="28"/></g>
+          </svg>
+          <div class="reading">
+            <span id="speed">0</span>
+            <span id="unit">Mbit/s</span>
+            <p id="second" hidden></p>
+          </div>
+          <p class="route"><svg class="end" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><b id="from"></b><span id="way" class="wire" aria-hidden="true"></span><b id="to"></b><svg class="end" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="7" rx="2"/><path d="M8 6.5h.01M8 17.5h.01"/></svg></p>
+          <p id="status" role="status"></p>
+          <progress id="progress" max="1" value="0" data-t-label="progress"></progress>
+        </div>
+
+        <div class="verdict" id="verdict" hidden>
+          <div class="badge" id="badge"></div>
+          <ul id="findings"></ul>
+          <div class="actions" id="liveExport">
+            <button type="button" id="again" data-t="again"></button>
+            <button type="button" id="live-png" data-t="image"></button>
+            <button type="button" id="live-pdf">PDF</button>
+          </div>
+        </div>
+
+        <dl id="stats" class="stats"></dl>
+
+        <figure class="plot">
+          <figcaption><span data-t="chart"></span><span class="legend" id="legend"></span></figcaption>
+          <div class="canvas"><svg id="chart" class="chart" role="img" data-t-label="chart"></svg><div class="tip" hidden></div></div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ───────── Tools ───────── -->
+    <section id="view-tools" class="page" hidden>
+      <header>
+        <h1 data-t="tools"></h1>
+        <form id="toolForm" class="actions">
+          <input id="toolHost" data-t-label="host" data-t-placeholder="hostHint" autocomplete="off" spellcheck="false">
+          <input id="toolPort" type="number" min="1" max="65535" aria-label="Port">
+          <button type="button" id="toolStop" class="danger" data-t="stop" hidden></button>
+        </form>
+      </header>
+      <h2 class="section" data-t="throughputTools"></h2>
+      <p class="hint" data-t="toolsHint"></p>
+      <div class="tools">
+        <article>
+          <h2 data-t="checkup"></h2>
+          <p class="hint" data-t="checkupHint"></p>
+          <ol id="steps" class="steps"></ol>
+          <div class="actions">
+            <button type="button" id="checkup" class="primary" data-t="checkupRun"></button>
+            <button type="button" id="checkup-png" data-t="image" hidden></button>
+            <button type="button" id="checkup-pdf" hidden>PDF</button>
+          </div>
+        </article>
+        <article>
+          <h2 data-t="finder"></h2>
+          <p class="hint" data-t="finderHint"></p>
+          <label class="field"><span data-t="ceiling"></span><input id="ceiling" type="number" value="1000" min="1" max="100000"></label>
+          <ol id="tries" class="steps"></ol>
+          <p id="found" class="answer" role="status"></p>
+          <button type="button" id="finder" class="primary" data-t="finderRun"></button>
+        </article>
+        <article>
+          <h2 data-t="mtu"></h2>
+          <p class="hint" data-t="mtuHint"></p>
+          <p id="mtuResult" class="answer" role="status"></p>
+          <button type="button" id="mtu" class="primary" data-t="mtuRun"></button>
+        </article>
+      </div>
+      <h2 class="section" data-t="diagTools"></h2>
+      <p class="hint" data-t="diagHint"></p>
+      <div class="tools four">
+        <article>
+          <h2 data-t="pingTool"></h2>
+          <p class="hint" data-t="pingToolHint"></p>
+          <ol id="pingRows" class="steps"></ol>
+          <button type="button" id="ping" class="primary" data-t="run"></button>
+        </article>
+        <article>
+          <h2 data-t="portTool"></h2>
+          <p class="hint" data-t="portToolHint"></p>
+          <ol id="portsRows" class="steps"></ol>
+          <button type="button" id="ports" class="primary" data-t="run"></button>
+        </article>
+        <article>
+          <h2 data-t="dnsTool"></h2>
+          <p class="hint" data-t="dnsToolHint"></p>
+          <ol id="dnsRows" class="steps"></ol>
+          <button type="button" id="dns" class="primary" data-t="run"></button>
+        </article>
+        <article>
+          <h2 data-t="traceTool"></h2>
+          <p class="hint" data-t="traceToolHint"></p>
+          <ol id="traceRows" class="steps"></ol>
+          <button type="button" id="trace" class="primary" data-t="run"></button>
+        </article>
+      </div>
+      <div class="section-row"><h2 class="section" data-t="myNetwork"></h2><button type="button" id="refreshAdapters" data-t="refresh"></button></div>
+      <div id="adapters" class="adapters"></div>
+    </section>
+
+    <!-- ───────── Browser test ───────── -->
+    <section id="view-devices" class="page" hidden>
+      <header>
+        <h1 data-t="devices"></h1>
+        <form id="webForm" class="actions">
+          <input id="webPort" type="number" value="5280" min="1" max="65535" aria-label="Port" required>
+          <button id="webRun" type="submit" class="primary"></button>
+        </form>
+      </header>
+      <p class="hint" data-t="webHint"></p>
+      <div id="webOff" class="web-off">
+        <p data-t="webOff"></p>
+        <button type="submit" form="webForm" class="primary" data-t="webShow"></button>
+      </div>
+      <div id="webNow" aria-live="polite"></div>
+      <div id="webLive" class="web" hidden>
+        <svg id="qr" role="img" aria-label="QR"></svg>
+        <div>
+          <p data-t="webScan"></p>
+          <div id="webLinks"></div>
+          <p class="hint" id="webFirewall" data-t="webFirewall"></p>
+        </div>
+      </div>
+      <div id="rooms" hidden><h2 id="roomsTitle"></h2><ul id="roomList"></ul></div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th data-t="time"></th><th data-t="webPlace"></th><th data-t="webDevice"></th><th>Download</th><th>Upload</th><th>Ping</th><th data-t="jitter"></th><th data-t="latency"></th><th data-t="webVerdict"></th></tr></thead>
+          <tbody id="webRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ───────── History ───────── -->
+    <section id="view-history" class="page" hidden>
+      <header>
+        <h1 data-t="history"></h1>
+        <div class="actions">
+          <select id="filter" data-t-label="filter"></select>
+          <button type="button" id="history-png" data-t="image"></button>
+          <button type="button" id="history-pdf">PDF</button>
+          <button type="button" id="report">HTML</button>
+          <button type="button" id="csv">CSV</button>
+        </div>
+      </header>
+      <p id="empty" class="empty" data-t="empty"></p>
+      <div id="filled">
+        <dl id="summary" class="stats"></dl>
+        <figure class="plot">
+          <figcaption><span id="trendTitle"></span></figcaption>
+          <div class="canvas"><svg id="compare" class="chart" role="img" data-t-label="chart"></svg><div class="tip" hidden></div></div>
+        </figure>
+        <p class="hint" data-t="compareHint"></p>
+        <div class="split">
+          <div class="scroll">
+            <table>
+              <thead><tr><th><span class="sr" data-t="select"></span></th><th data-t="time"></th><th data-t="host"></th><th data-t="kind"></th><th class="num" data-t="speed"></th><th><span class="sr" data-t="details"></span></th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <aside id="detail" hidden></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── Guide ───────── -->
+    <section id="view-guide" class="page" hidden>
+      <header><h1 data-t="guide"></h1></header>
+      <div class="book">
+        <ul id="topics"></ul>
+        <article class="guide" id="guide"></article>
+      </div>
+    </section>
+
+    <!-- ───────── Settings ───────── -->
+    <section id="view-settings" class="page" hidden>
+      <header><h1 data-t="settings"></h1></header>
+      <div class="settings">
+        <fieldset>
+          <legend data-t="appearance"></legend>
+          <div class="themes" id="themes" role="radiogroup" data-t-label="theme"></div>
+          <label><span data-t="language"></span><select id="lang"><option value="en">English</option><option value="tr">Türkçe</option></select></label>
+          <label><span data-t="units"></span><select id="units">
+            <option value="" data-t="autoBit"></option><option value="bytes" data-t="autoByte"></option>
+            <option>kbit/s</option><option>Mbit/s</option><option>Gbit/s</option><option>kB/s</option><option>MB/s</option><option>GB/s</option>
+          </select></label>
+        </fieldset>
+        <fieldset>
+          <legend data-t="testing"></legend>
+          <label><span data-t="expected"></span><select id="expected">
+            <option value="0" data-t="none"></option><option value="100">100 Mbit/s</option><option value="1000">1 Gbit/s</option>
+            <option value="2500">2.5 Gbit/s</option><option value="10000">10 Gbit/s</option>
+          </select></label>
+          <p class="hint" data-t="expectedHint"></p>
+          <label class="check"><span data-t="remember"></span><input type="checkbox" id="remember"></label>
+        </fieldset>
+        <fieldset>
+          <legend data-t="brand"></legend>
+          <p class="hint" data-t="brandHint"></p>
+          <label><span data-t="brandName"></span><input id="brandName" maxlength="60" placeholder="Crowflight"></label>
+          <label><span data-t="brandSubtitle"></span><input id="brandSubtitle" maxlength="100"></label>
+          <label><span data-t="brandOrg"></span><input id="brandOrg" maxlength="60"></label>
+          <label><span data-t="brandColor"></span><input id="brandColor" type="color" value="#17548f"></label>
+          <label><span data-t="brandLogo"></span><input id="brandLogo" type="file" accept="image/*"></label>
+          <img id="brandPreview" alt="" hidden>
+          <button type="button" id="brandReset" class="danger" data-t="brandReset"></button>
+        </fieldset>
+        <fieldset>
+          <legend data-t="data"></legend>
+          <label class="check" id="updateLine" hidden><span data-t="autoUpdate"></span><input type="checkbox" id="autoUpdate"></label>
+          <button type="button" id="clear" class="danger" data-t="clear"></button>
+          <dl id="about"></dl>
+        </fieldset>
+      </div>
+    </section>
+  </main>
+
+  <div id="notice" role="alert" hidden><div><p id="noticeText"></p><p id="noticeDetail"></p></div><button type="button" id="dismiss">×</button></div>
+
+  <script src="guide.js"></script>
+  <script src="export.js"></script>
+  <script src="rating.js"></script>
+  <script src="app.js"></script>
+  <script src="tools.js"></script>
+  <script src="devices.js"></script>
+  <script src="brand.js"></script>
+  <script src="diag.js"></script>
+</body>
+</html>
