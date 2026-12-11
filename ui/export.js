@@ -12,7 +12,7 @@ function page(logo) {
   const c = canvas.getContext('2d');
   const ink = '#1d1d1f';
   const muted = '#626267';
-  const colors = ['#0066cc', '#9a5800'];
+  const colors = ['#0a7565', '#9a5800'];
   const text = (value, x, y, size, color = ink, align = 'left', weight = 400) => {
     c.fillStyle = color;
     c.font = `${weight} ${size}px ${FONT}`;

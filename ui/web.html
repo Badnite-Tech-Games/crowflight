@@ -6,15 +6,15 @@
 <title>Crowflight</title>
 <link rel="icon" href="data:,">
 <style>
-  :root { color-scheme: dark; --bg: #161618; --surface: #222225; --edge: #343438; --text: #f5f5f7; --muted: #a1a1a8; --live: #0071e3; --on-live: #fff; --bad: #ff6961; }
-  @media (prefers-color-scheme: light) { :root { color-scheme: light; --bg: #f5f5f7; --surface: #fff; --edge: #dedee3; --text: #1d1d1f; --muted: #626267; --bad: #c4161c; } }
+  :root { color-scheme: dark; --bg: #141415; --surface: #19191b; --edge: #2b2b2e; --text: #ededed; --muted: #98989e; --live: #3ccfb4; --on-live: #04201b; --up: #eaa23e; --bad: #f2686c; --display: "DIN Alternate", Bahnschrift, "Roboto Condensed", system-ui, sans-serif; }
+  @media (prefers-color-scheme: light) { :root { color-scheme: light; --bg: #fafafa; --surface: #fff; --edge: #e4e4e7; --text: #171717; --muted: #626267; --live: #0a7565; --on-live: #fff; --up: #9a5800; --bad: #c4161c; } }
   body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI Variable Text", "Segoe UI", Roboto, system-ui, sans-serif; -webkit-font-smoothing: antialiased; text-align: center; }
   main { max-width: 420px; margin: 0 auto; padding: max(24px, env(safe-area-inset-top)) 20px 32px; }
-  h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; margin: 0; }
+  h1 { font: 600 28px/1.15 var(--display); margin: 0; }
   #logo { max-width: 220px; max-height: 72px; background: #fff; border-radius: 12px; padding: 8px; margin-bottom: 12px; }
   #subtitle { margin: 4px 0 20px; }
   #subtitle, a { color: var(--muted); }
-  #speed { display: block; font-size: 84px; font-weight: 200; letter-spacing: -.04em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  #speed { display: block; font-family: var(--display); font-size: 84px; font-weight: 400; line-height: 1.1; font-variant-numeric: tabular-nums; }
   #status, label, footer { color: var(--muted); }
   progress { appearance: none; display: block; width: 100%; height: 4px; border: 0; border-radius: 4px; background: var(--edge); }
   progress::-webkit-progress-bar { background: var(--edge); border-radius: 4px; }
@@ -27,19 +27,18 @@
   [hidden] { display: none; }
   :focus-visible { outline: 3px solid var(--live); outline-offset: 2px; }
   dl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; text-align: left; }
-  dl div { background: var(--surface); border-radius: 14px; padding: 12px 14px; }
+  dl div { background: var(--surface); border: 1px solid var(--edge); border-radius: 12px; padding: 12px 16px; }
   dt { color: var(--muted); font-size: 12px; }
-  dd { margin: 2px 0 0; font-size: 22px; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  dd { margin: 4px 0 0; font: 600 24px/1.2 var(--display); font-variant-numeric: tabular-nums; }
   .bad { color: var(--bad); }
   footer { font-size: 12px; }
-  :root { --up: #a970ff; }
-  body { --g1: var(--live); --g2: #4fe3c8; }
-  body[data-way="up"] { --g1: var(--up); --g2: #ff7ab8; }
+  body { --g1: var(--live); --g2: var(--live); }
+  body[data-way="up"] { --g1: var(--up); --g2: var(--up); }
   .meter { position: relative; max-width: 300px; margin: 0 auto; }
   .meter svg { display: block; width: 100%; overflow: visible; }
   .meter path { fill: none; stroke-width: 14; stroke-linecap: round; }
   .meter .track { stroke: var(--edge); }
-  .meter .fill { stroke: url(#sweep); stroke-dasharray: 0 1000; transition: stroke-dasharray .6s ease-out; filter: drop-shadow(0 0 8px var(--g2)); opacity: 0; }
+  .meter .fill { stroke: url(#sweep); stroke-dasharray: 0 1000; transition: stroke-dasharray .6s ease-out; opacity: 0; }
   .g1 { stop-color: var(--g1); }
   .g2 { stop-color: var(--g2); }
   .meter div { position: absolute; left: 0; right: 0; top: 36%; }
@@ -192,14 +191,14 @@ function savePicture() {
     c.textAlign = 'center';
     c.fillText(text, x, y, 960);
   };
-  c.fillStyle = '#161618';
+  c.fillStyle = '#141415';
   c.fillRect(0, 0, 1080, 1080);
   write($('title').textContent, 540, 110, 56, '#f5f5f7', 700);
   write([label, when.toLocaleString(lang)].filter(Boolean).join(' · '), 540, 170, 32, '#a1a1a8');
-  write('Download', 540, 270, 36, '#4aa3ff');
+  write('Download', 540, 270, 36, '#3ccfb4');
   write(fmt(r.down), 540, 440, 180, '#f5f5f7', 200);
   write('Mbit/s', 540, 500, 36, '#a1a1a8');
-  write('Upload', 290, 610, 34, '#bf8cff');
+  write('Upload', 290, 610, 34, '#eaa23e');
   write(`${fmt(r.up)} Mbit/s`, 290, 670, 52, '#f5f5f7', 600);
   write('Ping', 790, 610, 34, '#a1a1a8');
   write(`${fmt(r.idle)} ms`, 790, 670, 52, '#f5f5f7', 600);

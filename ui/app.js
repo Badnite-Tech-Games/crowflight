@@ -68,7 +68,7 @@ const TEXT = {
 
 const BASE = { protocol: 'TCP', direction: 'up', duration: 10, parallel: 1, bandwidth: 0, omit: 0, window: 0, dscp: '' };
 const PRESETS = { qQuick: {}, qFull: { parallel: 8, duration: 15, omit: 2 }, qBoth: { direction: 'both', parallel: 4 }, qVoice: { protocol: 'UDP', bandwidth: 10, duration: 20 }, qSoak: { duration: 60 }, qWifi: { direction: 'down', duration: 30, parallel: 4 } };
-const THEMES = [['', 'themeSystem', '#161618', '#f5f5f7'], ['dark', 'themeDark', '#222225', '#409cff'], ['light', 'themeLight', '#f5f5f7', '#0071e3'], ['midnight', 'themeMidnight', '#000', '#64d2ff'], ['classic', 'themeClassic', '#1a170f', '#9ccbff'], ['graphite', 'themeGraphite', '#2c2c2e', '#ff9f0a'], ['contrast', 'themeContrast', '#000', '#ff0']];
+const THEMES = [['', 'themeSystem', '#141415', '#fafafa'], ['dark', 'themeDark', '#19191b', '#3ccfb4'], ['light', 'themeLight', '#fafafa', '#0a7565'], ['midnight', 'themeMidnight', '#000', '#64d2ff'], ['classic', 'themeClassic', '#1a170f', '#9ccbff'], ['graphite', 'themeGraphite', '#2c2c2e', '#ff9f0a'], ['contrast', 'themeContrast', '#000', '#ff0']];
 
 const $ = (id) => document.getElementById(id);
 const form = $('form');

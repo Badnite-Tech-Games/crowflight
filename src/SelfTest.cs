@@ -100,7 +100,8 @@ public static class SelfTest
             Check(Updater.Verify(pub, "a-2.0.0.exe", [1, 2, 3], sig), "a signed update is accepted");
             Check(!Updater.Verify(pub, "a-2.0.0.exe", [1, 2, 4], sig) && !Updater.Verify(pub, "a-3.0.0.exe", [1, 2, 3], sig), "a changed or renamed update is refused");
             var tcp = new[] { "  sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid", "   0: 0100007F:C350 0100007F:1F90 01 00000000:00000000 00:00000000 00000000  1001 0 5 1" };
-            Check(Peer.Owner(tcp, 50000, 8080) == "1001" && Peer.Owner(tcp, 50001, 8080) is null, "peer owner");
+            Check(Peer.Owner(tcp, 50000, 8080) == "1001" && Peer.Owner(tcp, 50001, 8080) is null
+            && Peer.Owner([tcp[1].Replace("0100007F:C350", "0200007F:C350")], 50000, 8080) is null, "peer owner");
             Check(Updater.Newer("0.4.4", new Version(0, 4, 3, 0)) && !Updater.Newer("0.4.3", new Version(0, 4, 3, 0)) && !Updater.Newer("x", new Version(1, 0)), "version order");
         }
         Console.WriteLine(failed == 0 ? "self-test OK" : $"self-test: {failed} failed");
