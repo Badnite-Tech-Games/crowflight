@@ -5,7 +5,7 @@
     <AssemblyName>crowflight</AssemblyName>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Company>badnite.tech</Company>
     <Product>Crowflight</Product>
     <Description>Network throughput tests with iperf3</Description>
